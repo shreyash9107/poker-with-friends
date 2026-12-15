@@ -9,7 +9,6 @@ FROM eclipse-temurin:17-jdk AS backend
 WORKDIR /app/backend
 COPY backend/.mvn .mvn
 COPY backend/mvnw backend/pom.xml ./
-RUN ./mvnw -q -B dependency:go-offline
 COPY backend/src src
 COPY --from=frontend /app/frontend/dist src/main/resources/static
 RUN ./mvnw -q -B package -DskipTests
