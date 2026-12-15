@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: poker-with-friends
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
